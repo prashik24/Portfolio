@@ -42,7 +42,7 @@
     - [PR #33457](https://github.com/numpy/numpy/pull/33457): Fixed `MaskedArray.put` value repetition and multidimensional indexing.
     - Regression tests and bug fixes merged into NumPy main branch.
 - **Competitive Programming & Metrics Showcase**:
-  - Visual badges for **CodeChef 4★ (1800 Peak)**, **Codeforces Specialist (1572 Max)**, **LeetCode (1491)**, **Adobe Hackathon**, and **AlgoUniversity**.
+  - Visual badges for **CodeChef 4★ (1800 Peak)**, **Codeforces Specialist (1572 Max)**, **LeetCode (1491)**, **GitHub Pair Extraordinaire**, **Adobe Hackathon**, and **AlgoUniversity**.
 - **Original Resume Integration**:
   - Your uploaded resume is located at [`assets/resume.pdf`](assets/resume.pdf).
   - Anyone clicking "Resume" can view the formatted resume, **download the original PDF directly**, or open it in a new tab.

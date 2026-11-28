@@ -266,6 +266,16 @@ const portfolioData = {
       accent: "#10b981"
     },
     {
+      platform: "GitHub",
+      title: "Pair Extraordinaire",
+      badge: "GitHub Achievement",
+      rating: "Co-authored Contributor",
+      description: "Awarded by GitHub for collaborative development and co-authored contributions merged via pull requests.",
+      icon: "git-pull-request",
+      url: "https://github.com/prashik24?tab=achievements",
+      accent: "#6366f1"
+    },
+    {
       platform: "Adobe",
       title: "Adobe University Hackathon",
       badge: "Round 1 Qualified",
