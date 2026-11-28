@@ -140,3 +140,4 @@ Open **`assets/js/data.js`** in your code editor. Everything is structured in cl
 - **GitHub**: [github.com/prashik24](https://github.com/prashik24)
 - **CodeChef**: [codechef.com/users/whyitsme](https://www.codechef.com/users/whyitsme)
 - **Codeforces**: [codeforces.com/profile/whyitsme](https://codeforces.com/profile/whyitsme)
+- **LeetCode**: [leetcode.com/u/prashik24](https://leetcode.com/u/prashik24)
