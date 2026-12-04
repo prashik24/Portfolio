@@ -20,6 +20,7 @@
   let height = 0;
   let dpr = 1;
   let animationFrameId = null;
+  let lastTimestamp = null;
   let isSectionVisible = true;
   let isTabActive = true;
 
@@ -32,22 +33,28 @@
     active: false
   };
 
-  // Theme-aware color palette
+  // Theme-aware HSL parameters for smooth automatic color transitions
   function getThemeColors() {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     if (isLight) {
       return {
-        edgeColor: 'rgba(37, 99, 235, ',      // Vibrant Blue / Indigo
-        vertexColor: 'rgba(30, 64, 175, ',    // Deep Navy Blue
-        starColor: 'rgba(59, 130, 246, ',     // Soft Blue
-        glow: 'rgba(37, 99, 235, 0.25)'
+        isLight: true,
+        edgeSat: 82,
+        edgeLight: 45,
+        vertexSat: 88,
+        vertexLight: 34,
+        starSat: 78,
+        starLight: 48
       };
     } else {
       return {
-        edgeColor: 'rgba(56, 189, 248, ',     // Tech Cyan / Sky
-        vertexColor: 'rgba(224, 242, 254, ',  // Luminous Ice White
-        starColor: 'rgba(96, 165, 250, ',     // Ambient Stardust
-        glow: 'rgba(56, 189, 248, 0.45)'
+        isLight: false,
+        edgeSat: 90,
+        edgeLight: 62,
+        vertexSat: 96,
+        vertexLight: 78,
+        starSat: 85,
+        starLight: 68
       };
     }
   }
@@ -221,55 +228,90 @@
   ];
 
   /* -------------------------------------------------------------------------
-   * 2. NON-COLLIDING HARMONIC POLYHEDRON CLASS
+   * 2. ROAMING AUTO-COLOR POLYHEDRON CLASS
    * ------------------------------------------------------------------------- */
   class HarmonicPolyhedron {
     constructor(anchorXRatio, anchorYRatio, radius, modelIndex) {
-      this.anchorXRatio = anchorXRatio;
-      this.anchorYRatio = anchorYRatio;
       this.radius = radius;
 
       const model = MODELS[modelIndex % MODELS.length];
       this.vertices = model.vertices;
       this.edges = model.edges;
 
+      // Start spread out at anchor positions, then roam freely across the hero
+      this.currentX = anchorXRatio * width;
+      this.currentY = anchorYRatio * height;
+
       // 3D rotation angles
       this.rotX = Math.random() * Math.PI * 2;
       this.rotY = Math.random() * Math.PI * 2;
       this.rotZ = Math.random() * Math.PI * 2;
 
-      // Smooth slow 3D tumbling speeds
-      this.speedX = (Math.random() > 0.5 ? 1 : -1) * (0.003 + Math.random() * 0.003);
-      this.speedY = (Math.random() > 0.5 ? 1 : -1) * (0.003 + Math.random() * 0.003);
+      // Smooth 3D tumbling speeds (radians per ~16.67ms frame)
+      this.speedX = (Math.random() > 0.5 ? 1 : -1) * (0.0035 + Math.random() * 0.0035);
+      this.speedY = (Math.random() > 0.5 ? 1 : -1) * (0.0035 + Math.random() * 0.0035);
       this.speedZ = (Math.random() > 0.5 ? 1 : -1) * (0.002 + Math.random() * 0.0025);
 
-      // Harmonic floating offsets (confined to dedicated anchor, never collides)
-      this.phaseX = Math.random() * Math.PI * 2;
-      this.phaseY = Math.random() * Math.PI * 2;
-      this.freqX = 0.0007 + Math.random() * 0.0006;
-      this.freqY = 0.0008 + Math.random() * 0.0006;
-      this.ampX = 16 + Math.random() * 14;
-      this.ampY = 14 + Math.random() * 12;
+      // Autonomous free-roaming motion ("move here and there")
+      this.wanderAngle = Math.random() * Math.PI * 2;
+      this.moveSpeed = 0.45 + Math.random() * 0.45;
+      this.wanderRate = (Math.random() > 0.5 ? 1 : -1) * (0.004 + Math.random() * 0.006);
+      this.vx = Math.cos(this.wanderAngle) * this.moveSpeed;
+      this.vy = Math.sin(this.wanderAngle) * this.moveSpeed;
+
+      // Smooth automatic color cycling (distinct starting hue per shape)
+      this.hue = (modelIndex * 60 + Math.random() * 30) % 360;
+      this.hueSpeed = 0.35 + Math.random() * 0.25; // degrees per ~16.67ms frame
 
       // Subtle parallax reaction to mouse
       this.parallaxFactor = 0.02 + Math.random() * 0.02;
-
-      this.currentX = 0;
-      this.currentY = 0;
     }
 
-    update(timestamp) {
-      // 3D rotation update
-      this.rotX += this.speedX;
-      this.rotY += this.speedY;
-      this.rotZ += this.speedZ;
+    update(dtFactor) {
+      // Frame-rate independent 3D rotation
+      this.rotX += this.speedX * dtFactor;
+      this.rotY += this.speedY * dtFactor;
+      this.rotZ += this.speedZ * dtFactor;
 
-      // Smooth harmonic floating motion around anchor
-      const baseAnchorX = this.anchorXRatio * width;
-      const baseAnchorY = this.anchorYRatio * height;
+      // Automatic continuous color shift
+      this.hue = (this.hue + this.hueSpeed * dtFactor) % 360;
 
-      this.currentX = baseAnchorX + Math.sin(timestamp * this.freqX + this.phaseX) * this.ampX;
-      this.currentY = baseAnchorY + Math.cos(timestamp * this.freqY + this.phaseY) * this.ampY;
+      // Gentle curved wandering steering so shapes glide organically
+      this.wanderAngle += this.wanderRate * dtFactor;
+      const targetVx = Math.cos(this.wanderAngle) * this.moveSpeed;
+      const targetVy = Math.sin(this.wanderAngle) * this.moveSpeed;
+      this.vx += (targetVx - this.vx) * 0.03 * dtFactor;
+      this.vy += (targetVy - this.vy) * 0.03 * dtFactor;
+
+      this.currentX += this.vx * dtFactor;
+      this.currentY += this.vy * dtFactor;
+
+      // Soft boundary bounce within hero section bounds
+      const margin = this.radius * 0.85;
+      const minX = margin;
+      const maxX = Math.max(minX + 1, width - margin);
+      const minY = margin;
+      const maxY = Math.max(minY + 1, height - margin);
+
+      if (this.currentX < minX) {
+        this.currentX = minX;
+        this.vx = Math.abs(this.vx);
+        this.wanderAngle = Math.atan2(this.vy, this.vx);
+      } else if (this.currentX > maxX) {
+        this.currentX = maxX;
+        this.vx = -Math.abs(this.vx);
+        this.wanderAngle = Math.atan2(this.vy, this.vx);
+      }
+
+      if (this.currentY < minY) {
+        this.currentY = minY;
+        this.vy = Math.abs(this.vy);
+        this.wanderAngle = Math.atan2(this.vy, this.vx);
+      } else if (this.currentY > maxY) {
+        this.currentY = maxY;
+        this.vy = -Math.abs(this.vy);
+        this.wanderAngle = Math.atan2(this.vy, this.vx);
+      }
     }
 
     draw(ctx, projectedMouse) {
@@ -328,10 +370,12 @@
         const d = Math.hypot(renderX - projectedMouse.x, renderY - projectedMouse.y);
         isNear = d < this.radius * 2.2;
       }
-      const baseAlpha = isNear ? 0.6 : 0.32;
+      const baseAlpha = isNear ? 0.65 : 0.36;
+      const edgeHue = this.hue.toFixed(1);
+      const vertexHue = ((this.hue + 28) % 360).toFixed(1);
 
-      // Draw wireframe edges
-      ctx.lineWidth = isNear ? 1.4 : 1.0;
+      // Draw wireframe edges with auto-cycling HSL color
+      ctx.lineWidth = isNear ? 1.5 : 1.05;
       for (let i = 0; i < this.edges.length; i++) {
         const [a, b] = this.edges[i];
         const p1 = projected[a];
@@ -339,22 +383,22 @@
 
         // Depth cueing: front edges are crisper, back edges softer
         const avgZ = (p1.z + p2.z) / (this.radius * 2);
-        const edgeAlpha = Math.max(0.1, Math.min(0.7, baseAlpha + avgZ * 0.22));
+        const edgeAlpha = Math.max(0.12, Math.min(0.75, baseAlpha + avgZ * 0.22));
 
-        ctx.strokeStyle = `${theme.edgeColor}${edgeAlpha})`;
+        ctx.strokeStyle = `hsla(${edgeHue}, ${theme.edgeSat}%, ${theme.edgeLight}%, ${edgeAlpha})`;
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
         ctx.stroke();
       }
 
-      // Draw glowing vertex nodes
+      // Draw glowing vertex nodes with complementary auto-cycling hue
       for (let i = 0; i < projected.length; i++) {
         const p = projected[i];
-        const nodeAlpha = Math.max(0.18, Math.min(0.9, 0.5 + (p.z / this.radius) * 0.3));
-        const nodeRadius = Math.max(0.8, (isNear ? 2.2 : 1.7) * p.scale);
+        const nodeAlpha = Math.max(0.2, Math.min(0.92, 0.52 + (p.z / this.radius) * 0.3));
+        const nodeRadius = Math.max(0.8, (isNear ? 2.3 : 1.75) * p.scale);
 
-        ctx.fillStyle = `${theme.vertexColor}${nodeAlpha})`;
+        ctx.fillStyle = `hsla(${vertexHue}, ${theme.vertexSat}%, ${theme.vertexLight}%, ${nodeAlpha})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, nodeRadius, 0, Math.PI * 2);
         ctx.fill();
@@ -373,16 +417,19 @@
     reset() {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.25;
-      this.vy = (Math.random() - 0.5) * 0.25;
+      this.vx = (Math.random() - 0.5) * 0.3;
+      this.vy = (Math.random() - 0.5) * 0.3;
       this.radius = 0.8 + Math.random() * 1.2;
-      this.alpha = 0.15 + Math.random() * 0.3;
+      this.alpha = 0.16 + Math.random() * 0.3;
       this.pulseSpeed = 0.002 + Math.random() * 0.002;
+      this.hue = Math.random() * 360;
+      this.hueSpeed = 0.25 + Math.random() * 0.2;
     }
 
-    update(timestamp) {
-      this.x += this.vx;
-      this.y += this.vy;
+    update(timestamp, dtFactor) {
+      this.x += this.vx * dtFactor;
+      this.y += this.vy * dtFactor;
+      this.hue = (this.hue + this.hueSpeed * dtFactor) % 360;
 
       if (this.x < 0) this.x = width;
       if (this.x > width) this.x = 0;
@@ -393,7 +440,7 @@
     }
 
     draw(ctx) {
-      ctx.fillStyle = `${theme.starColor}${Math.max(0.05, this.currentAlpha)})`;
+      ctx.fillStyle = `hsla(${this.hue.toFixed(1)}, ${theme.starSat}%, ${theme.starLight}%, ${Math.max(0.05, this.currentAlpha)})`;
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
       ctx.fill();
@@ -509,11 +556,45 @@
   /* -------------------------------------------------------------------------
    * 7. SMOOTH ANIMATION LOOP
    * ------------------------------------------------------------------------- */
+  function resolvePolyhedraSeparation() {
+    for (let i = 0; i < polyhedra.length; i++) {
+      for (let j = i + 1; j < polyhedra.length; j++) {
+        const a = polyhedra[i];
+        const b = polyhedra[j];
+        const dx = b.currentX - a.currentX;
+        const dy = b.currentY - a.currentY;
+        const dist = Math.hypot(dx, dy);
+        const minDist = (a.radius + b.radius) * 1.35;
+
+        if (dist > 0 && dist < minDist) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          const overlap = (minDist - dist) * 0.5;
+
+          // Gently separate overlapping shapes and deflect their paths
+          a.currentX -= nx * overlap;
+          a.currentY -= ny * overlap;
+          b.currentX += nx * overlap;
+          b.currentY += ny * overlap;
+
+          a.wanderAngle = Math.atan2(-ny, -nx);
+          b.wanderAngle = Math.atan2(ny, nx);
+        }
+      }
+    }
+  }
+
   function animate(timestamp) {
     if (!isSectionVisible || !isTabActive) {
       animationFrameId = null;
+      lastTimestamp = null;
       return;
     }
+
+    const rawDelta = lastTimestamp === null ? 16.67 : timestamp - lastTimestamp;
+    lastTimestamp = timestamp;
+    // Clamp delta to avoid sudden jumps after returning from a background tab
+    const dtFactor = Math.min(rawDelta, 50) / 16.67;
 
     ctx.clearRect(0, 0, width, height);
 
@@ -525,13 +606,16 @@
 
     // 1. Draw delicate ambient stardust
     for (let i = 0; i < stars.length; i++) {
-      stars[i].update(timestamp);
+      stars[i].update(timestamp, dtFactor);
       stars[i].draw(ctx);
     }
 
-    // 2. Draw distinct 3D polyhedra (each in its own non-overlapping quadrant)
+    // 2. Update, separate, and draw roaming 3D polyhedra
     for (let i = 0; i < polyhedra.length; i++) {
-      polyhedra[i].update(timestamp);
+      polyhedra[i].update(dtFactor);
+    }
+    resolvePolyhedraSeparation();
+    for (let i = 0; i < polyhedra.length; i++) {
       polyhedra[i].draw(ctx, mouse);
     }
 
