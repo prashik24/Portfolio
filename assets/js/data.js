@@ -35,7 +35,7 @@ const portfolioData = {
     socials: {
       portfolio: "https://prashik-portfolio.onrender.com",
       github: "https://github.com/prashik24",
-      linkedin: "https://linkedin.com/in/prashik-humane",
+      linkedin: "https://www.linkedin.com/in/prashik-humane-510728289/",
       email: "mailto:prashikhumane744@gmail.com",
       phone: "tel:+918262049540",
       leetcode: "https://leetcode.com/u/prashik24",

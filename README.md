@@ -7,7 +7,7 @@
   <a href="https://github.com/prashik24/Portfolio" target="_blank">
     <img src="https://img.shields.io/badge/GitHub_Repository-prashik24/Portfolio-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo" />
   </a>
-  <a href="https://linkedin.com/in/prashik-humane" target="_blank">
+  <a href="https://www.linkedin.com/in/prashik-humane-510728289/" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-Prashik_Humane-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
 </p>
@@ -136,7 +136,7 @@ Open **`assets/js/data.js`** in your code editor. Everything is structured in cl
 - **Developer**: Prashik Humane
 - **Live Portfolio**: [prashik-portfolio.onrender.com](https://prashik-portfolio.onrender.com)
 - **Email**: [prashikhumane744@gmail.com](mailto:prashikhumane744@gmail.com)
-- **LinkedIn**: [linkedin.com/in/prashik-humane](https://linkedin.com/in/prashik-humane)
+- **LinkedIn**: [linkedin.com/in/prashik-humane-510728289](https://www.linkedin.com/in/prashik-humane-510728289/)
 - **GitHub**: [github.com/prashik24](https://github.com/prashik24)
 - **CodeChef**: [codechef.com/users/whyitsme](https://www.codechef.com/users/whyitsme)
 - **Codeforces**: [codeforces.com/profile/whyitsme](https://codeforces.com/profile/whyitsme)

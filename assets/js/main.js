@@ -508,7 +508,7 @@ function renderContact(personal) {
       <div class="contact-details">
         <span class="contact-lbl">LinkedIn</span>
         <a href="${personal.socials.linkedin}" target="_blank" rel="noopener noreferrer" class="contact-val">
-          linkedin.com/in/prashik-humane
+          linkedin.com/in/prashik-humane-510728289
         </a>
       </div>
     </div>

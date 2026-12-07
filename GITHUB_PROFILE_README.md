@@ -8,7 +8,7 @@
   <a href="https://prashik-portfolio.onrender.com" target="_blank">
     <img src="https://img.shields.io/badge/🌐_Live_Portfolio-prashik--portfolio.onrender.com-2563eb?style=for-the-badge&logo=render&logoColor=white" alt="Live Portfolio" />
   </a>
-  <a href="https://linkedin.com/in/prashik-humane" target="_blank">
+  <a href="https://www.linkedin.com/in/prashik-humane-510728289/" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
   <a href="mailto:prashikhumane744@gmail.com">
@@ -164,7 +164,7 @@
   <a href="https://prashik-portfolio.onrender.com" target="_blank">
     <img src="https://img.shields.io/badge/Live_Portfolio-2563EB?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Live Portfolio" />
   </a>
-  <a href="https://linkedin.com/in/prashik-humane" target="_blank">
+  <a href="https://www.linkedin.com/in/prashik-humane-510728289/" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
   <a href="mailto:prashikhumane744@gmail.com">
