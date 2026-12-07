@@ -353,6 +353,16 @@ function getPlatformLogo(platform) {
           </svg>
         </div>
       `;
+    case 'naukri':
+      return `
+        <div class="achieve-logo-box naukri-logo-box" title="Naukri Campus Young Turks">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="24" height="24" rx="6" fill="#275DF5"/>
+            <path d="M7 17V7h2.5l5 6.8V7H17v10h-2.5l-5-6.8V17H7z" fill="#FFFFFF"/>
+            <circle cx="17.5" cy="6.5" r="2" fill="#38BDF8"/>
+          </svg>
+        </div>
+      `;
     case 'algouniversity':
     default:
       return `
@@ -385,9 +395,20 @@ function renderAchievements(achievements) {
       <h3 class="achieve-title">${item.title}</h3>
       <div class="achieve-rating">${item.rating}</div>
       <p class="achieve-desc">${item.description}</p>
-      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="achieve-link">
-        ${item.linkLabel || 'Verified Profile'} <i class="ri-arrow-right-up-line"></i>
-      </a>
+      <div class="achieve-links-row">
+        ${item.links
+          ? item.links.map(link => `
+              <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="achieve-link">
+                ${link.label} <i class="ri-arrow-right-up-line"></i>
+              </a>
+            `).join('')
+          : `
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="achieve-link">
+                ${item.linkLabel || 'Verified Profile'} <i class="ri-arrow-right-up-line"></i>
+              </a>
+            `
+        }
+      </div>
     </div>
   `).join('');
 }

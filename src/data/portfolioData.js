@@ -287,6 +287,25 @@ const portfolioData = {
       accent: "#ef4444"
     },
     {
+      platform: "Naukri",
+      title: "Naukri Campus Young Turks",
+      badge: "2025 & 2026 Round 1",
+      rating: "Achievement Certified (2×)",
+      description: "Recognized for clearing Round 1 aptitude and technical problem-solving assessments in Naukri Campus Young Turks 2025 and 2026.",
+      icon: "award",
+      links: [
+        {
+          label: "2026 Certificate",
+          url: "https://www.naukri.com/campus/certificates/young_turks26_round_1_achievement/v0/6acf4a5c96ebe313e740d622?utm_source=certificate&utm_medium=copy&utm_campaign=6acf4a5c96ebe313e740d622"
+        },
+        {
+          label: "2025 Certificate",
+          url: "https://www.naukri.com/campus/certificates/young_turks25_round_1_achievement/v0/68d9a6a1fac35327673df5bb?utm_source=certificate&utm_medium=copy&utm_campaign=68d9a6a1fac35327673df5bb"
+        }
+      ],
+      accent: "#2563eb"
+    },
+    {
       platform: "AlgoUniversity",
       title: "Advanced Graphs Certification",
       badge: "Certified",
