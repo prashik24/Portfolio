@@ -318,6 +318,12 @@
   color: #1d4ed8 !important;
 }
 
+[data-theme="light"] .achieve-badge.numpy-badge {
+  color: #0284c7;
+  border-color: rgba(2, 132, 199, 0.35);
+  background: rgba(2, 132, 199, 0.1);
+}
+
 /* Light Theme Icon Visibility */
 [data-theme="light"] .achieve-logo-box.github-logo-box {
   color: #181717;
@@ -1995,6 +2001,12 @@ p {
   color: #34d399;
   border-color: rgba(52, 211, 153, 0.4);
   background: rgba(16, 185, 129, 0.14);
+}
+
+.achieve-badge.numpy-badge {
+  color: #4dabcf;
+  border-color: rgba(77, 171, 207, 0.45);
+  background: rgba(77, 171, 207, 0.14);
 }
 
 .achieve-badge.adobe-badge {

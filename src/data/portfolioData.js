@@ -266,6 +266,17 @@ const portfolioData = {
       accent: "#10b981"
     },
     {
+      platform: "NumPy",
+      title: "NumPy Open Source Contributor",
+      badge: "2 PRs Merged Upstream",
+      rating: "PR #33468 & PR #33457",
+      description: "Contributed regression-tested bug fixes to NumPy's core polynomial and masked array modules, merged into main.",
+      icon: "git-merge",
+      url: "https://github.com/numpy/numpy/pulls?q=is%3Apr+author%3Aprashik24+is%3Amerged",
+      linkLabel: "View Merged PRs",
+      accent: "#4dabcf"
+    },
+    {
       platform: "Adobe",
       title: "Adobe University Hackathon",
       badge: "Round 1 Qualified",

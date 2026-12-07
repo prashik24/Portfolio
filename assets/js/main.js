@@ -335,6 +335,16 @@ function getPlatformLogo(platform) {
           </svg>
         </div>
       `;
+    case 'numpy':
+      return `
+        <div class="achieve-logo-box numpy-logo-box" title="NumPy Official Logo">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="24" height="24" rx="5" fill="#013243"/>
+            <path d="M5 6h3.2l5 7.8V6H16v12h-3.2l-5-7.8V18H5V6z" fill="#4DABCF"/>
+            <rect x="14" y="6" width="5" height="5" rx="1" fill="#EAA52E"/>
+          </svg>
+        </div>
+      `;
     case 'adobe':
       return `
         <div class="achieve-logo-box adobe-logo-box" title="Adobe Official Logo">
@@ -376,7 +386,7 @@ function renderAchievements(achievements) {
       <div class="achieve-rating">${item.rating}</div>
       <p class="achieve-desc">${item.description}</p>
       <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="achieve-link">
-        Verified Profile <i class="ri-arrow-right-up-line"></i>
+        ${item.linkLabel || 'Verified Profile'} <i class="ri-arrow-right-up-line"></i>
       </a>
     </div>
   `).join('');
