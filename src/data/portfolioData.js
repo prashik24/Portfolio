@@ -272,7 +272,7 @@ const portfolioData = {
       rating: "MCQ + Coding OA Cleared",
       description: "Selected among thousands of nationwide participants by clearing the rigorous Adobe technical assessment.",
       icon: "shield-check",
-      url: "https://github.com/prashik24",
+      url: "https://d2c-cdn-mumbai.s3.ap-south-1.amazonaws.com/lambda-pdfs/certificate-images/a2b42c39-b4f2-432b-8d95-6e4eb125ba59.pdf",
       accent: "#ef4444"
     },
     {
