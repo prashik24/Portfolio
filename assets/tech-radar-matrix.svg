@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="14" fill="url(#bg)" stroke="#1E293B" stroke-width="2"/>
+  <text x="32" y="38" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Technical Capability Matrix</text>
+  <text x="32" y="58" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">6 Core Engineering Pillars · Production Full-Stack, AI/ML &amp; Systems</text>
+
+  <!-- Row 1 -->
+  <rect x="32" y="80" width="368" height="104" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+  <text x="50" y="106" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">01 // LANGUAGES</text>
+  <text x="50" y="132" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="600">C++ · Python · TypeScript · JavaScript</text>
+  <text x="50" y="156" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">SQL · HTML5 · CSS3</text>
+
+  <rect x="416" y="80" width="368" height="104" rx="10" fill="#1E293B" stroke="#34D399" stroke-width="1"/>
+  <text x="434" y="106" fill="#34D399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">02 // FRONTEND</text>
+  <text x="434" y="132" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="600">React 19 · Next.js · Redux Toolkit</text>
+  <text x="434" y="156" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">Tailwind CSS · Responsive UI</text>
+
+  <rect x="800" y="80" width="368" height="104" rx="10" fill="#1E293B" stroke="#818CF8" stroke-width="1"/>
+  <text x="818" y="106" fill="#818CF8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">03 // BACKEND &amp; REAL-TIME</text>
+  <text x="818" y="132" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Node.js · Express · FastAPI · Socket.io</text>
+  <text x="818" y="156" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">REST APIs · JWT Auth · WebSockets</text>
+
+  <!-- Row 2 -->
+  <rect x="32" y="198" width="368" height="104" rx="10" fill="#1E293B" stroke="#FBBF24" stroke-width="1"/>
+  <text x="50" y="224" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="12" font-weight="700">04 // DATABASES &amp; CLOUD</text>
+  <text x="50" y="250" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="600">MongoDB Atlas · PostgreSQL · Docker</text>
+  <text x="50" y="274" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">Render · GitHub Actions · Linux</text>
+
+  <rect x="416" y="198" width="368" height="104" rx="10" fill="#1E293B" stroke="#F472B6" stroke-width="1"/>
+  <text x="434" y="224" fill="#F472B6" font-family="ui-monospace, monospace" font-size="12" font-weight="700">05 // AI / ML &amp; OPEN SOURCE</text>
+  <text x="434" y="250" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="600">NumPy Contributor · Google Gemini AI</text>
+  <text x="434" y="274" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">Recommendation Engines · Prompting</text>
+
+  <rect x="800" y="198" width="368" height="104" rx="10" fill="#1E293B" stroke="#2DD4BF" stroke-width="1"/>
+  <text x="818" y="224" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">06 // ALGORITHMS &amp; CS</text>
+  <text x="818" y="250" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="600">575+ DSA · DP · Graphs · Trees</text>
+  <text x="818" y="274" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">CodeChef 4★ · Codeforces Specialist</text>
+</svg>
