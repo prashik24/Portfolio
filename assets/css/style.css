@@ -2327,7 +2327,7 @@ p {
 
 .timeline-card-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.9rem;
   margin-bottom: 0.85rem;
 }
@@ -2338,7 +2338,8 @@ p {
   border-radius: var(--radius-sm);
   background: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 4px;
+  padding: 2px;
+  margin-top: 1px;
   display: flex;
   align-items: center;
   justify-content: center;
