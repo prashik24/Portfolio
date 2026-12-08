@@ -124,34 +124,34 @@ const portfolioData = {
       }
     },
     {
-      id: "calendar",
-      title: "Interactive Wall Calendar Component",
-      category: "frontend",
-      categoryLabel: "Next.js & UI Components",
-      featured: false,
-      image: "assets/images/calendar.jpg",
-      shortDescription: "A visually rich, responsive wall calendar component inspired by real-world design, featuring intuitive date range selection, persistent notes, and polished UI interactions built with Next.js.",
-      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "LocalStorage"],
+      id: "krishisahay",
+      title: "KrishiSahay UP – Voice-First Mandi Intelligence",
+      category: "fullstack",
+      categoryLabel: "FastAPI & Voice AI",
+      featured: true,
+      image: "assets/images/krishisahay.jpg",
+      shortDescription: "Voice-first mandi intelligence platform for Uttar Pradesh farmers combining verified Agmarknet 2.0 market prices, central MSP distress guardrails, district road-route comparisons, and Hindi voice advisory without fabricated data.",
+      technologies: ["FastAPI", "Python", "HTML5 / CSS3 / JS", "Upstash Redis", "PostGIS", "Sarvam Voice AI", "Agmarknet 2.0", "OSRM"],
       deployment: {
         platform: "Render",
         status: "Live",
-        liveUrl: "https://calendar-wkay.onrender.com/"
+        liveUrl: "https://krishisahay-up-1.onrender.com/"
       },
       highlights: [
-        "Crafted a visually rich wall calendar component with real-world physical design aesthetics and fluid micro-interactions.",
-        "Implemented multi-day intuitive date range selection and dynamic month/year switching algorithms.",
-        "Built persistent client-side note storage per date using modern reactive state management.",
-        "Optimized for high performance and zero cumulative layout shift (CLS) using Next.js."
+        "Integrated direct Agmarknet 2.0 Uttar Pradesh imports with Upstash Redis archival, reporting freshness tracking, and deterministic central MSP distress signal alerts.",
+        "Built voice-first Hindi advisory via Sarvam Saaras realtime WebSocket ASR and Bulbul TTS alongside verified Twilio IVR and WhatsApp webhooks.",
+        "Engineered district-aware mandi route and net-proceeds comparisons powered by PostGIS spatial lookups, reviewed Bhuvan pins, and OSRM road distances.",
+        "Connected read-only UP AgriDarshan scheme feeds with 6-hour caching and strict data-integrity limits that surface unavailable records transparently."
       ],
       links: {
-        github: "https://github.com/prashik24/Calendar",
-        demo: "https://calendar-wkay.onrender.com/"
+        github: "https://github.com/prashik24/krishisahay-up",
+        demo: "https://krishisahay-up-1.onrender.com/"
       },
       stats: {
-        framework: "Next.js & React",
-        styling: "Tailwind CSS & Glassmorphism",
-        state: "Persistent Notes State",
-        deploy: "Render Web Service"
+        backend: "FastAPI + WebSockets",
+        voiceAI: "Sarvam ASR & TTS",
+        marketFeed: "Agmarknet 2.0 UP",
+        routing: "PostGIS + OSRM"
       }
     },
     {

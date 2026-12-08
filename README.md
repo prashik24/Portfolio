@@ -28,10 +28,10 @@
     - **Live App**: [https://shopkart-fontent.onrender.com/](https://shopkart-fontent.onrender.com/)
     - **GitHub**: [https://github.com/prashik24/ShopKart](https://github.com/prashik24/ShopKart)
     - Complete e-commerce store with Brevo OTP auth, persistent cart state, order tracking, admin inventory CRUD dashboard, and client-side caching.
-  - 🥉 **Interactive Wall Calendar Component**:
-    - **Live App**: [https://calendar-wkay.onrender.com/](https://calendar-wkay.onrender.com/)
-    - **GitHub**: [https://github.com/prashik24/Calendar](https://github.com/prashik24/Calendar)
-    - Responsive real-world wall calendar component with date range selection and persistent notes built with Next.js.
+  - 🥉 **KrishiSahay UP – Voice-First Mandi Intelligence**:
+    - **Live App**: [https://krishisahay-up-1.onrender.com/](https://krishisahay-up-1.onrender.com/)
+    - **GitHub**: [https://github.com/prashik24/krishisahay-up](https://github.com/prashik24/krishisahay-up)
+    - Voice-first UP mandi intelligence built with FastAPI, Agmarknet 2.0 data, MSP distress guardrails, Upstash Redis, PostGIS/OSRM routing, and Sarvam Hindi voice advisory.
   - 🏅 **Amazon Homepage Clone**:
     - **Live App**: [https://prashik24.github.io/Amazon/](https://prashik24.github.io/Amazon/)
     - **GitHub**: [https://github.com/prashik24/Amazon](https://github.com/prashik24/Amazon)
@@ -75,7 +75,7 @@ portfolio/
         ├── avatar.svg         # Stylish developer monogram badge
         ├── ontrip-preview.svg # OnTrip vector UI illustration
         ├── shopkart-preview.svg# ShopKart vector UI illustration
-        ├── calendar-preview.svg# Interactive Calendar vector UI illustration
+        ├── krishisahay.jpg    # KrishiSahay UP screenshot
         └── amazon-preview.svg # Amazon Clone vector UI illustration
 ```
 
@@ -103,7 +103,7 @@ Open **`assets/js/data.js`** in your code editor. Everything is structured in cl
 2. **Key Metrics**: Update your CodeChef, Codeforces, LeetCode ratings, or problems solved count under `stats`.
 3. **Projects**:
    - Add new projects by duplicating an object in `projects: [...]`.
-   - Update demo or GitHub links for **OnTrip**, **ShopKart**, **Calendar**, or **Amazon**.
+   - Update demo or GitHub links for **OnTrip**, **ShopKart**, **KrishiSahay UP**, or **Amazon**.
 4. **Achievements**: Add certifications, hackathon wins, or rating updates under `achievements`.
 5. **Technical Skills**: Group and list your latest programming languages, libraries, and tools under `skills`.
 6. **Updating Resume**: Simply drop your new PDF file into `assets/resume.pdf`!

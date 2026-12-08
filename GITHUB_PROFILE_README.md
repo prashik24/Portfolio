@@ -24,7 +24,7 @@
 | **OnTrip** | AI-powered travel planning &amp; collaboration platform | **Google Gemini** itinerary generation, **Socket.IO** real-time group chat, **FastAPI** recommendation engine, **MongoDB** persistence, and **Razorpay** checkout | [`prashik24/OnTrip`](https://github.com/prashik24/OnTrip) · [`Live Demo ↗`](https://ontrip-frontend.onrender.com/) |
 | **NumPy** *(Upstream)* | Core Python numerical computing library | **2 merged PRs** in `numpy/numpy`: fixed degenerate domain inference in `Polynomial.fromroots` (`#33468`) and `MaskedArray.put` indexing/hard-mask bugs (`#33457`) with regression tests | [`PR #33468`](https://github.com/numpy/numpy/pull/33468) · [`PR #33457`](https://github.com/numpy/numpy/pull/33457) |
 | **ShopKart** | Full-stack e-commerce platform | **Brevo OTP** verification &amp; **JWT** auth, persistent cart &amp; checkout workflow, order status tracking, and **admin CRUD dashboard** | [`prashik24/ShopKart`](https://github.com/prashik24/ShopKart) · [`Live Demo ↗`](https://shopkart-fontent.onrender.com/) |
-| **Interactive Calendar** | Modern calendar &amp; event planner | Interactive calendar navigation, date-range selection, daily notes, and responsive UI built with **Next.js, TypeScript &amp; Tailwind CSS** | [`prashik24/Calendar`](https://github.com/prashik24/Calendar) · [`Live Demo ↗`](https://calendar-wkay.onrender.com/) |
+| **KrishiSahay UP** | Voice-first UP mandi intelligence | Verified **Agmarknet 2.0** prices, **MSP guardrails**, **Sarvam Hindi voice** ASR/TTS, **PostGIS + OSRM** routing, and **FastAPI + Upstash Redis** | [`prashik24/krishisahay-up`](https://github.com/prashik24/krishisahay-up) · [`Live Demo ↗`](https://krishisahay-up-1.onrender.com/) |
 | **Amazon Clone** | Responsive e-commerce frontend | Multi-level navigation, responsive product grids, interactive product carousels, and checkout layout in **HTML5, CSS3 &amp; JavaScript** | [`prashik24/Amazon`](https://github.com/prashik24/Amazon) · [`Live Demo ↗`](https://prashik24.github.io/Amazon/) |
 
 ---
@@ -82,11 +82,11 @@ An AI-powered travel planning and collaboration platform that helps users discov
 
 ---
 
-### 4. Interactive Calendar &amp; Event Planner
-> **Next.js · React · TypeScript · Tailwind CSS** · [`Live Demo ↗`](https://calendar-wkay.onrender.com/) · [`Source Code`](https://github.com/prashik24/Calendar)
+### 4. KrishiSahay UP — Voice-First Mandi Intelligence
+> **FastAPI · Python · HTML/CSS/JS · Upstash Redis · PostGIS · OSRM · Sarvam Voice AI · Agmarknet 2.0** · [`Live Demo ↗`](https://krishisahay-up-1.onrender.com/) · [`Source Code`](https://github.com/prashik24/krishisahay-up)
 
-- **Core Features:** Interactive calendar navigation, date-range selection, daily notes, and event management.
-- **UI/UX:** Responsive, modular interface built for productivity workflows.
+- **Official Market Signals:** Direct Agmarknet 2.0 UP imports stored in Upstash Redis with reporting freshness tracking and central MSP distress alerts.
+- **Voice &amp; Routing:** Real-time Hindi speech recognition &amp; TTS via Sarvam, paired with PostGIS/Bhuvan spatial lookups and OSRM road-distance mandi routes.
 
 ---
 
