@@ -387,6 +387,7 @@ const portfolioData = {
   education: [
     {
       institution: "Indian Institute of Information Technology (IIIT), Lucknow",
+      logo: "assets/images/logos/iiit-lucknow.png",
       degree: "B.Tech in Computer Science and Business",
       period: "2023 – 2027",
       score: "CGPA: 8.0",
@@ -399,6 +400,7 @@ const portfolioData = {
     },
     {
       institution: "St. Peter’s School",
+      logo: "assets/images/logos/st-paul-nagpur.png",
       degree: "Higher Secondary Certificate (HSC – Maharashtra State Board)",
       period: "2022",
       score: "Score: 94.5%",
@@ -411,6 +413,7 @@ const portfolioData = {
     },
     {
       institution: "Sunny’s Spring Dale School",
+      logo: "assets/images/logos/sunnys-spring-dale.png",
       degree: "Secondary School Examination (CBSE Class X)",
       period: "2020",
       score: "Score: 90.0%",
