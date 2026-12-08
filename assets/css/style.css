@@ -893,17 +893,57 @@ p {
 }
 
 .social-pill svg,
+.social-pill .brand-img-icon,
 .social-icon-btn svg,
+.social-icon-btn .brand-img-icon,
 .contact-icon svg,
-.achieve-logo-box svg {
+.contact-icon .brand-img-icon,
+.achieve-logo-box svg,
+.achieve-logo-box .brand-img-icon {
   display: block;
   flex-shrink: 0;
   transition: transform var(--transition);
 }
 
+.brand-img-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.social-icon-btn .brand-img-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-icon .brand-img-icon {
+  width: 22px;
+  height: 22px;
+}
+
+[data-theme="dark"] .logo-light,
+:root:not([data-theme="light"]) .logo-light {
+  display: none !important;
+}
+
+[data-theme="light"] .logo-dark {
+  display: none !important;
+}
+
 .social-pill:hover svg,
-.social-icon-btn:hover svg {
+.social-pill:hover .brand-img-icon,
+.social-icon-btn:hover svg,
+.social-icon-btn:hover .brand-img-icon {
   transform: scale(1.12);
+}
+
+.social-pill.github:hover .brand-img-icon,
+.social-icon-btn.github:hover .brand-img-icon,
+.social-pill.linkedin:hover .brand-img-icon,
+.social-icon-btn.linkedin:hover .brand-img-icon,
+.social-pill.leetcode:hover .brand-img-icon,
+.social-icon-btn.leetcode:hover .brand-img-icon {
+  filter: brightness(0) invert(1);
 }
 
 /* Base icon & SVG colors for guaranteed high visibility */
@@ -1509,6 +1549,13 @@ p {
   flex-shrink: 0;
 }
 
+.os-logo-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
 .os-titles {
   display: flex;
   flex-direction: column;
@@ -1835,7 +1882,8 @@ p {
     height: 44px;
     min-width: 44px;
   }
-  .os-logo-box svg {
+  .os-logo-box svg,
+  .os-logo-img {
     width: 28px;
     height: 28px;
   }
@@ -1968,10 +2016,12 @@ p {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
-.achieve-logo-box svg {
+.achieve-logo-box svg,
+.achieve-logo-box .brand-img-icon {
   width: 28px;
   height: 28px;
   display: block;
+  object-fit: contain;
 }
 
 .achieve-badge {
@@ -2275,6 +2325,44 @@ p {
   color: #fbbf24;
 }
 
+.timeline-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.timeline-logo-box {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="light"] .timeline-logo-box {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.timeline-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.timeline-title-wrap {
+  min-width: 0;
+}
+
 .timeline-institution {
   font-size: 1.15rem;
   margin-bottom: 0.25rem;
@@ -2285,6 +2373,10 @@ p {
   font-size: 0.92rem;
   color: var(--text-secondary);
   margin-bottom: 0.85rem;
+}
+
+.timeline-card-top .timeline-degree {
+  margin-bottom: 0;
 }
 
 .timeline-details {
