@@ -458,8 +458,17 @@ function renderTimelines(education, responsibilities) {
             <span class="timeline-period">${item.period}</span>
             <span class="timeline-score">${item.institution}</span>
           </div>
-          <h4 class="timeline-institution">${item.role}</h4>
-          <div class="timeline-degree">${item.organization}</div>
+          <div class="timeline-card-top">
+            ${item.logo ? `
+              <div class="timeline-logo-box ${item.logoDark ? 'dark-logo-box' : ''}">
+                <img src="${item.logo}" alt="${item.organization} logo" class="timeline-logo-img" loading="lazy" />
+              </div>
+            ` : ''}
+            <div class="timeline-title-wrap">
+              <h4 class="timeline-institution">${item.role}</h4>
+              <div class="timeline-degree">${item.organization}</div>
+            </div>
+          </div>
           <ul class="timeline-details">
             ${item.points.map(p => `<li>${p}</li>`).join('')}
           </ul>

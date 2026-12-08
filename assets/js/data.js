@@ -442,6 +442,7 @@ const portfolioData = {
     {
       role: "Senior Member",
       organization: "Crotonia Literary Society",
+      logo: "assets/images/logos/crotonia.png",
       institution: "IIIT Lucknow",
       period: "2024 – Present",
       points: [
@@ -452,6 +453,8 @@ const portfolioData = {
     {
       role: "Core Member",
       organization: "Entrepreneurship Cell (E-Cell)",
+      logo: "assets/images/logos/ecell-iiitl.png",
+      logoDark: true,
       institution: "IIIT Lucknow",
       period: "2023 – Present",
       points: [
