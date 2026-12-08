@@ -2,7 +2,7 @@
   <img src="./assets/hero-command-center.svg" alt="Prashik Humane — Full-Stack Software Engineer & Competitive Programmer" width="100%" />
   <br />
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2600&pause=1000&color=38BDF8&center=true&vCenter=true&width=760&lines=Full-Stack+Software+Engineer+%E2%80%94+MERN%2C+FastAPI+%26+System+Design;NumPy+Open+Source+Contributor+%E2%80%94+2+Merged+Upstream+PRs;CodeChef+4%E2%98%85+(1800+Peak)+%7C+Codeforces+Specialist+(1572+Max)" alt="Animated role summary" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2600&pause=1000&color=38BDF8&center=true&vCenter=true&width=760&lines=Full-Stack+Software+Engineer+%E2%80%94+MERN%2C+FastAPI+%26+System+Design;NumPy+Open+Source+Contributor+%E2%80%94+2+Merged+Upstream+PRs;CodeChef+4%E2%98%85+(1800+Peak)+%7C+Codeforces+Specialist+(1572+Max);575%2B+DSA+Problems+Solved+%7C+2%2C000%2B+GitHub+Contributions" alt="Animated role summary" />
   </a>
   <br /><br />
   <a href="https://prashik-portfolio.onrender.com"><img src="https://img.shields.io/badge/Portfolio-Visit_My_Website-064E3B?style=for-the-badge&logo=render&logoColor=6EE7B7" alt="Portfolio" /></a>
@@ -31,78 +31,69 @@
 
 ## 01 // About &amp; Education
 
-I am **Prashik Humane**, a final-year **B.Tech in Computer Science &amp; Business** student at **Indian Institute of Information Technology (IIIT), Lucknow** (`2023–2027` · **CGPA: 8.0**). My core focus is **Full-Stack Development, MERN Stack, Backend Engineering, and System Design**, backed by **575+ DSA problems solved**, **2,000+ GitHub contributions**, and upstream open-source contributions to **NumPy**.
+I'm a **Full-Stack Software Engineer** and final-year B.Tech student at **Indian Institute of Information Technology, Lucknow**, passionate about designing and developing scalable, reliable, and user-centric applications. I enjoy transforming complex ideas into practical software solutions, building end-to-end products, and exploring modern technologies.
+
+- **Education:** B.Tech in Computer Science &amp; Business, IIIT Lucknow (`2023–2027` · **CGPA: 8.0**)
+- **Core Focus:** Full-Stack Development, MERN Stack, Backend Engineering, System Design
+- **Interests:** Artificial Intelligence, Distributed Systems, Real-Time Applications
+- **Problem Solving:** **575+ DSA problems** solved across coding platforms
+- **Competitive Programming:** **CodeChef 4★** (`1800` Peak), **Codeforces Specialist** (`1572` Max)
+- **Engineering Philosophy:** Clean code, modular architecture, performance, and maintainability
+- **Portfolio:** [prashik-portfolio.onrender.com](https://prashik-portfolio.onrender.com)
+- **Location:** Nagpur, Maharashtra, India
 
 ---
 
 ## 02 // System Architectures &amp; Project Deep Dives
 
-### OnTrip — AI-Powered Travel Planning Platform
-> **React 19 · Node.js · FastAPI · Gemini AI** · [`github.com/prashik24/OnTrip`](https://github.com/prashik24/OnTrip) · [`Live Demo ↗`](https://ontrip-frontend.onrender.com/)
+### 1. OnTrip — AI-Powered Travel Planning Platform
+> **React 19 · Node.js · Express.js · FastAPI · Gemini AI · MongoDB · Socket.IO · Razorpay** · [`Live Demo ↗`](https://ontrip-frontend.onrender.com/) · [`Source Code`](https://github.com/prashik24/OnTrip)
 
 <p align="center">
   <img src="./assets/ontrip-architecture.svg" alt="OnTrip AI-Powered Travel Planning Platform Architecture" width="100%" />
 </p>
 
-<details>
-<summary><b>Technical Details &amp; Stack (Click to expand)</b></summary>
-
-- **AI Itinerary &amp; Recommendations:** Integrated **Google Gemini** for personalized multi-day itinerary generation and **FastAPI** for intelligent travel recommendations.
-- **Real-Time Collaboration:** Built live group communication and trip coordination using **Socket.IO**, **Node.js**, and **Express.js**.
-- **Payments &amp; Data:** Integrated **Razorpay** payment gateway and **MongoDB** for trips, users, and messages.
-- **Stack:** `React 19` · `Node.js` · `Express.js` · `FastAPI` · `Gemini AI` · `MongoDB` · `Socket.IO` · `Razorpay`
-
-</details>
+An AI-powered travel planning and collaboration platform that helps users discover destinations, generate personalized itineraries, and coordinate group trips:
+- **AI Itinerary &amp; Recommendations:** AI-powered itinerary generation using **Google Gemini** paired with intelligent travel recommendations via **FastAPI**.
+- **Real-Time Group Collaboration:** Live group communication and trip coordination powered by **Socket.IO**, **Node.js**, and **Express.js**.
+- **Payments &amp; Discovery:** Integrated **Razorpay** payment gateway, interactive destination exploration, and **MongoDB** persistence.
 
 ---
 
-### NumPy — Upstream Open Source Contributions
+### 2. NumPy — Upstream Open Source Contributions (`numpy/numpy`)
 > **Nov 2026 – Present** · [`github.com/numpy/numpy`](https://github.com/numpy/numpy)
 
 <p align="center">
   <img src="./assets/numpy-contributions.svg" alt="NumPy Upstream Open Source Contributions — PR #33468 and PR #33457" width="100%" />
 </p>
 
-<details>
-<summary><b>Merged Pull Requests &amp; Details (Click to expand)</b></summary>
-
 - **[PR #33468](https://github.com/numpy/numpy/pull/33468)** *(Merged)*: Fixed degenerate domain inference in `Polynomial.fromroots`, preventing division-by-zero warnings and `NaN` coefficients for single or repeated roots.
 - **[PR #33457](https://github.com/numpy/numpy/pull/33457)** *(Merged)*: Fixed `MaskedArray.put` issues involving value repetition, multidimensional indexing, and hard-mask handling.
-- **Verification:** Added regression tests and addressed maintainer review feedback.
-
-</details>
+- **Engineering Rigor:** Added regression tests, addressed maintainer review feedback, and landed fixes in NumPy's `main` branch.
 
 ---
 
-### More Production Projects
+### 3. ShopKart — Full-Stack E-Commerce Platform
+> **React · Node.js · Express.js · MongoDB Atlas · JWT · Tailwind CSS · Brevo** · [`Live Demo ↗`](https://shopkart-fontent.onrender.com/) · [`Source Code`](https://github.com/prashik24/ShopKart)
 
-<details>
-<summary><b>ShopKart — Full-Stack E-Commerce Platform (Click to expand)</b></summary>
+- **Authentication &amp; Security:** Secure **JWT** authentication and **Brevo** OTP verification.
+- **Shopping &amp; Checkout:** Persistent shopping cart, end-to-end checkout workflow, and order status tracking.
+- **Admin Dashboard:** Dedicated admin interface for product CRUD operations and order management.
 
-- **Auth &amp; Security:** Secure **JWT** authentication with **Brevo** OTP verification.
-- **Commerce &amp; Admin:** Persistent shopping cart, checkout workflow, order status tracking, and an admin dashboard for product CRUD operations.
-- **Stack:** `React` · `Node.js` · `Express.js` · `MongoDB Atlas` · `JWT` · `Tailwind CSS` · `Brevo`
-- **Links:** [`Live Demo ↗`](https://shopkart-fontent.onrender.com/) · [`Source Code`](https://github.com/prashik24/ShopKart)
+---
 
-</details>
+### 4. Interactive Calendar &amp; Event Planner
+> **Next.js · React · TypeScript · Tailwind CSS** · [`Live Demo ↗`](https://calendar-wkay.onrender.com/) · [`Source Code`](https://github.com/prashik24/Calendar)
 
-<details>
-<summary><b>Interactive Calendar &amp; Event Planner (Click to expand)</b></summary>
+- **Core Features:** Interactive calendar navigation, date-range selection, daily notes, and event management.
+- **UI/UX:** Responsive, modular interface built for productivity workflows.
 
-- **Features:** Interactive calendar navigation, date-range selection, daily notes, and event management with a responsive UI.
-- **Stack:** `Next.js` · `React` · `TypeScript` · `Tailwind CSS`
-- **Links:** [`Live Demo ↗`](https://calendar-wkay.onrender.com/) · [`Source Code`](https://github.com/prashik24/Calendar)
+---
 
-</details>
+### 5. Amazon Clone — E-Commerce Frontend
+> **HTML5 · CSS3 · JavaScript** · [`Live Demo ↗`](https://prashik24.github.io/Amazon/) · [`Source Code`](https://github.com/prashik24/Amazon)
 
-<details>
-<summary><b>Amazon Clone — E-Commerce Frontend (Click to expand)</b></summary>
-
-- **Features:** Responsive product grids, multi-level navigation, interactive product carousels, and shopping/checkout layout.
-- **Stack:** `HTML5` · `CSS3` · `JavaScript`
-- **Links:** [`Live Demo ↗`](https://prashik24.github.io/Amazon/) · [`Source Code`](https://github.com/prashik24/Amazon)
-
-</details>
+- **Core Features:** Responsive product grids, multi-level navigation, interactive product carousels, and shopping/checkout layout.
 
 ---
 
@@ -112,16 +103,47 @@ I am **Prashik Humane**, a final-year **B.Tech in Computer Science &amp; Busines
   <img src="./assets/tech-radar-matrix.svg" alt="Prashik Humane 6-pillar technical capability matrix" width="100%" />
 </p>
 
+<details>
+<summary><b>Full Tech Stack Breakdown (Click to expand)</b></summary>
+
+- **Programming Languages:** `C++` · `Python` · `JavaScript` · `TypeScript` · `SQL` · `HTML5` · `CSS3`
+- **Frontend Development:** `React` · `Next.js` · `Redux Toolkit` · `Tailwind CSS` · `Responsive Design`
+- **Backend &amp; APIs:** `Node.js` · `Express.js` · `FastAPI` · `Socket.IO` · `REST APIs` · `JWT Authentication`
+- **Databases &amp; Cloud:** `MongoDB` · `PostgreSQL` · `MySQL` · `Docker` · `Render` · `Vercel`
+- **AI &amp; Tools:** `Google Gemini` · `Scikit-Learn` · `Git` · `GitHub` · `Postman` · `Linux`
+
+</details>
+
 ---
 
 ## 04 // Competitive Programming, Hackathons &amp; Milestones
 
+<p align="center">
+  <a href="https://www.codechef.com/users/prashik24"><img src="https://img.shields.io/badge/CodeChef-4★_1800_Peak-1E293B?style=for-the-badge&logo=codechef&logoColor=38BDF8" alt="CodeChef 4 Star" /></a>
+  <a href="https://codeforces.com/profile/prashik24"><img src="https://img.shields.io/badge/Codeforces-Specialist_1572-1E293B?style=for-the-badge&logo=codeforces&logoColor=38BDF8" alt="Codeforces Specialist" /></a>
+  <a href="https://leetcode.com/u/prashik24"><img src="https://img.shields.io/badge/LeetCode-575%2B_Solved-1E293B?style=for-the-badge&logo=leetcode&logoColor=FBBF24" alt="LeetCode" /></a>
+</p>
+
 | Category | Highlights |
 | :--- | :--- |
 | **Education** | **B.Tech in Computer Science &amp; Business**, IIIT Lucknow (`2023–2027`) · **CGPA: 8.0** |
-| **Competitive Programming** | **CodeChef 4★** (`1800` Peak) · **Codeforces Specialist** (`1572` Max) · **LeetCode** (`575+` DSA Solved) |
+| **Competitive Programming** | **CodeChef 4★** (`1800` Peak) · **Codeforces Specialist** (`1572` Max) · **575+ DSA Problems Solved** |
+| **Problem Solving Focus** | Data Structures &amp; Algorithms · Dynamic Programming · Graph Algorithms · Trees &amp; Binary Search · Greedy · Number Theory · Sliding Window |
 | **Hackathons &amp; Honors** | **Adobe GenSolve Hackathon** — *Top 50 National Finalist* · **AlgoUniversity** — *National Selection Camp Qualifier* |
 | **Open Source** | **NumPy (`numpy/numpy`)** — *2 Merged Upstream PRs* (`#33468`, `#33457`) · **2,000+ GitHub Contributions** |
+
+---
+
+## 05 // GitHub Statistics
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=prashik24&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" width="49%" alt="GitHub Stats" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=prashik24&theme=tokyonight&hide_border=true" width="49%" alt="GitHub Streak" />
+</p>
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=prashik24&layout=compact&theme=tokyonight&hide_border=true" width="60%" alt="Top Languages" />
+</p>
 
 ---
 
