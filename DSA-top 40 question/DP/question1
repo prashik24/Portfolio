@@ -1,0 +1,12 @@
+//You are climbing a staircase with n steps. You can climb either 1 step or 2 steps at a time. Find the total number of distinct ways to reach the top.
+
+Example:
+
+int climbstair(int n){
+
+    if(n==0 || n==1){
+        return 1;
+    }
+
+    return climstairs(n-1) +climbstairs(n-2)
+}
