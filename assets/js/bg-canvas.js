@@ -1,8 +1,9 @@
 /**
  * =========================================================================
- * 3D GEOMETRIC CRYSTAL POLYHEDRA (OVERVIEW / HERO ONLY)
- * Distinct, non-colliding geometric wireframe patterns confined strictly
- * to the Overview/Hero section with smooth harmonic floating motion.
+ * OVERVIEW HERO BACKGROUND CANVAS
+ * - Dark Mode: Flowing Aurora Borealis curtains, Milky Way twinkling starfield,
+ *   shooting stars, and smooth moving color-shifting planets (no moon, no 3D wireframes).
+ * - Light Mode: Preserves clean original subtle ambient dust particles.
  * =========================================================================
  */
 
@@ -16,47 +17,34 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   let width = 0;
   let height = 0;
   let dpr = 1;
   let animationFrameId = null;
+  let lastTimestamp = null;
   let isSectionVisible = true;
   let isTabActive = true;
 
-  // Mouse interaction state (relative to hero section)
+  // Mouse parallax state (normalized 0..1 relative to hero)
   const mouse = {
-    x: -9999,
-    y: -9999,
-    targetX: -9999,
-    targetY: -9999,
-    active: false
+    x: 0.5,
+    y: 0.5,
+    tx: 0.5,
+    ty: 0.5
   };
 
-  // Theme-aware color palette
-  function getThemeColors() {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    if (isLight) {
-      return {
-        edgeColor: 'rgba(37, 99, 235, ',      // Vibrant Blue / Indigo
-        vertexColor: 'rgba(30, 64, 175, ',    // Deep Navy Blue
-        starColor: 'rgba(59, 130, 246, ',     // Soft Blue
-        glow: 'rgba(37, 99, 235, 0.25)'
-      };
-    } else {
-      return {
-        edgeColor: 'rgba(56, 189, 248, ',     // Tech Cyan / Sky
-        vertexColor: 'rgba(224, 242, 254, ',  // Luminous Ice White
-        starColor: 'rgba(96, 165, 250, ',     // Ambient Stardust
-        glow: 'rgba(56, 189, 248, 0.45)'
-      };
-    }
+  function isLightTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light';
   }
 
-  let theme = getThemeColors();
+  let isLight = isLightTheme();
 
-  // Watch for theme toggle
+  // Watch for live theme toggle
   const themeObserver = new MutationObserver(() => {
-    theme = getThemeColors();
+    isLight = isLightTheme();
   });
   themeObserver.observe(document.documentElement, {
     attributes: true,
@@ -64,394 +52,341 @@
   });
 
   /* -------------------------------------------------------------------------
-   * 1. 6 DISTINCT GEOMETRIC 3D WIREFRAME MODELS
+   * SCENE ENTITIES
    * ------------------------------------------------------------------------- */
-  
-  // Model 0: Regular Icosahedron (20 faces, 12 vertices, 30 edges)
-  function createIcosahedron() {
-    const phi = (1 + Math.sqrt(5)) / 2;
-    const rawVerts = [
-      [-1,  phi, 0], [ 1,  phi, 0], [-1, -phi, 0], [ 1, -phi, 0],
-      [ 0, -1,  phi], [ 0,  1,  phi], [ 0, -1, -phi], [ 0,  1, -phi],
-      [ phi, 0, -1], [ phi, 0,  1], [-phi, 0, -1], [-phi, 0,  1]
-    ];
-    const len = Math.hypot(1, phi);
-    const verts = rawVerts.map(([x, y, z]) => [x / len, y / len, z / len]);
-    const edges = [];
-    for (let i = 0; i < verts.length; i++) {
-      for (let j = i + 1; j < verts.length; j++) {
-        const d = Math.hypot(
-          verts[i][0] - verts[j][0],
-          verts[i][1] - verts[j][1],
-          verts[i][2] - verts[j][2]
-        );
-        if (Math.abs(d - (2 / len)) < 0.15) {
-          edges.push([i, j]);
-        }
-      }
-    }
-    return { name: 'Icosahedron', vertices: verts, edges };
-  }
-
-  // Model 1: Elongated Faceted Crystal Shard (Asymmetric Gem)
-  function createCrystalShard() {
-    const verts = [
-      [0, 1.4, 0],          // Top needle
-      [-0.8, 0.4, -0.6],    // Upper ring
-      [0.8, 0.4, -0.6],
-      [0, 0.5, 0.9],
-      [-0.9, -0.4, 0.5],    // Lower ring
-      [0.9, -0.4, 0.5],
-      [0, -0.5, -0.9],
-      [0, -1.4, 0]          // Bottom needle
-    ];
-    // Normalize to unit scale
-    const normVerts = verts.map(([x, y, z]) => {
-      const l = Math.hypot(x, y, z);
-      return [x / l, y / l, z / l];
-    });
-    const edges = [
-      [0, 1], [0, 2], [0, 3],
-      [1, 2], [2, 3], [3, 1],
-      [1, 4], [2, 5], [3, 4], [3, 5],
-      [1, 6], [2, 6], [4, 6], [5, 6],
-      [4, 5],
-      [7, 4], [7, 5], [7, 6]
-    ];
-    return { name: 'CrystalShard', vertices: normVerts, edges };
-  }
-
-  // Model 2: Geometric Octahedron (Dual Pyramid Diamond, 6 vertices, 12 edges)
-  function createOctahedron() {
-    const verts = [
-      [ 1,  0,  0], [-1,  0,  0],
-      [ 0,  1,  0], [ 0, -1,  0],
-      [ 0,  0,  1], [ 0,  0, -1]
-    ];
-    const edges = [
-      [0, 2], [0, 3], [0, 4], [0, 5],
-      [1, 2], [1, 3], [1, 4], [1, 5],
-      [2, 4], [4, 3], [3, 5], [5, 2]
-    ];
-    return { name: 'Octahedron', vertices: verts, edges };
-  }
-
-  // Model 3: Hexagonal Bipyramid (Diamond Crystal, 8 vertices, 18 edges)
-  function createHexBipyramid() {
-    const verts = [
-      [0,  1.3, 0], // Top
-      [0, -1.3, 0]  // Bottom
-    ];
-    for (let i = 0; i < 6; i++) {
-      const a = (i * Math.PI) / 3;
-      verts.push([Math.cos(a) * 0.95, 0, Math.sin(a) * 0.95]);
-    }
-    const normVerts = verts.map(([x, y, z]) => {
-      const l = Math.hypot(x, y, z);
-      return [x / l, y / l, z / l];
-    });
-    const edges = [];
-    for (let i = 2; i < 8; i++) {
-      const next = i === 7 ? 2 : i + 1;
-      edges.push([i, next]); // equator
-      edges.push([0, i]);    // to top
-      edges.push([1, i]);    // to bottom
-    }
-    return { name: 'HexBipyramid', vertices: normVerts, edges };
-  }
-
-  // Model 4: Truncated Tetrahedron (Faceted Tech Prism, 12 vertices, 18 edges)
-  function createTruncatedTetrahedron() {
-    const a = 1.0;
-    const b = 0.333;
-    const rawVerts = [
-      [ a,  b,  b], [ a, -b, -b], [-a,  b, -b], [-a, -b,  b],
-      [ b,  a,  b], [-b,  a, -b], [ b, -a, -b], [-b, -a,  b],
-      [ b,  b,  a], [-b, -b,  a], [ b, -b, -a], [-b,  b, -a]
-    ];
-    const normVerts = rawVerts.map(([x, y, z]) => {
-      const l = Math.hypot(x, y, z);
-      return [x / l, y / l, z / l];
-    });
-    const edges = [];
-    for (let i = 0; i < normVerts.length; i++) {
-      for (let j = i + 1; j < normVerts.length; j++) {
-        const d = Math.hypot(
-          normVerts[i][0] - normVerts[j][0],
-          normVerts[i][1] - normVerts[j][1],
-          normVerts[i][2] - normVerts[j][2]
-        );
-        if (d > 0.45 && d < 0.85) {
-          edges.push([i, j]);
-        }
-      }
-    }
-    return { name: 'TruncatedTetrahedron', vertices: normVerts, edges };
-  }
-
-  // Model 5: Stellated Gem (Facet Prism)
-  function createStellatedGem() {
-    const verts = [
-      [0, 1.25, 0],
-      [0.85, 0.3, 0.5], [-0.85, 0.3, 0.5], [0, 0.3, -0.9],
-      [0.7, -0.4, -0.6], [-0.7, -0.4, -0.6], [0, -0.5, 0.9],
-      [0, -1.25, 0]
-    ];
-    const normVerts = verts.map(([x, y, z]) => {
-      const l = Math.hypot(x, y, z);
-      return [x / l, y / l, z / l];
-    });
-    const edges = [
-      [0, 1], [0, 2], [0, 3],
-      [1, 2], [2, 3], [3, 1],
-      [1, 4], [2, 5], [3, 6],
-      [4, 5], [5, 6], [6, 4],
-      [7, 4], [7, 5], [7, 6]
-    ];
-    return { name: 'StellatedGem', vertices: normVerts, edges };
-  }
-
-  const MODELS = [
-    createIcosahedron(),
-    createCrystalShard(),
-    createOctahedron(),
-    createHexBipyramid(),
-    createTruncatedTetrahedron(),
-    createStellatedGem()
-  ];
-
-  /* -------------------------------------------------------------------------
-   * 2. NON-COLLIDING HARMONIC POLYHEDRON CLASS
-   * ------------------------------------------------------------------------- */
-  class HarmonicPolyhedron {
-    constructor(anchorXRatio, anchorYRatio, radius, modelIndex) {
-      this.anchorXRatio = anchorXRatio;
-      this.anchorYRatio = anchorYRatio;
-      this.radius = radius;
-
-      const model = MODELS[modelIndex % MODELS.length];
-      this.vertices = model.vertices;
-      this.edges = model.edges;
-
-      // 3D rotation angles
-      this.rotX = Math.random() * Math.PI * 2;
-      this.rotY = Math.random() * Math.PI * 2;
-      this.rotZ = Math.random() * Math.PI * 2;
-
-      // Smooth slow 3D tumbling speeds
-      this.speedX = (Math.random() > 0.5 ? 1 : -1) * (0.003 + Math.random() * 0.003);
-      this.speedY = (Math.random() > 0.5 ? 1 : -1) * (0.003 + Math.random() * 0.003);
-      this.speedZ = (Math.random() > 0.5 ? 1 : -1) * (0.002 + Math.random() * 0.0025);
-
-      // Harmonic floating offsets (confined to dedicated anchor, never collides)
-      this.phaseX = Math.random() * Math.PI * 2;
-      this.phaseY = Math.random() * Math.PI * 2;
-      this.freqX = 0.0007 + Math.random() * 0.0006;
-      this.freqY = 0.0008 + Math.random() * 0.0006;
-      this.ampX = 16 + Math.random() * 14;
-      this.ampY = 14 + Math.random() * 12;
-
-      // Subtle parallax reaction to mouse
-      this.parallaxFactor = 0.02 + Math.random() * 0.02;
-
-      this.currentX = 0;
-      this.currentY = 0;
-    }
-
-    update(timestamp) {
-      // 3D rotation update
-      this.rotX += this.speedX;
-      this.rotY += this.speedY;
-      this.rotZ += this.speedZ;
-
-      // Smooth harmonic floating motion around anchor
-      const baseAnchorX = this.anchorXRatio * width;
-      const baseAnchorY = this.anchorYRatio * height;
-
-      this.currentX = baseAnchorX + Math.sin(timestamp * this.freqX + this.phaseX) * this.ampX;
-      this.currentY = baseAnchorY + Math.cos(timestamp * this.freqY + this.phaseY) * this.ampY;
-    }
-
-    draw(ctx, projectedMouse) {
-      let renderX = this.currentX;
-      let renderY = this.currentY;
-
-      // Gentle mouse parallax
-      if (projectedMouse.active) {
-        const dx = projectedMouse.x - width / 2;
-        const dy = projectedMouse.y - height / 2;
-        renderX += dx * this.parallaxFactor;
-        renderY += dy * this.parallaxFactor;
-      }
-
-      // Precalculate 3D rotation trigonometric values
-      const cosX = Math.cos(this.rotX);
-      const sinX = Math.sin(this.rotX);
-      const cosY = Math.cos(this.rotY);
-      const sinY = Math.sin(this.rotY);
-      const cosZ = Math.cos(this.rotZ);
-      const sinZ = Math.sin(this.rotZ);
-
-      // Perspective projection
-      const fov = 320;
-      const projected = [];
-
-      for (let i = 0; i < this.vertices.length; i++) {
-        let [x, y, z] = this.vertices[i];
-        x *= this.radius;
-        y *= this.radius;
-        z *= this.radius;
-
-        // Rotate X
-        const y1 = y * cosX - z * sinX;
-        const z1 = y * sinX + z * cosX;
-
-        // Rotate Y
-        const x2 = x * cosY + z1 * sinY;
-        const z2 = -x * sinY + z1 * cosY;
-
-        // Rotate Z
-        const x3 = x2 * cosZ - y1 * sinZ;
-        const y3 = x2 * sinZ + y1 * cosZ;
-
-        // Perspective scale
-        const scale = fov / (fov + z2 + 80);
-        const px = renderX + x3 * scale;
-        const py = renderY + y3 * scale;
-
-        projected.push({ x: px, y: py, z: z2, scale });
-      }
-
-      // Proximity highlight if mouse is near
-      let isNear = false;
-      if (projectedMouse.active) {
-        const d = Math.hypot(renderX - projectedMouse.x, renderY - projectedMouse.y);
-        isNear = d < this.radius * 2.2;
-      }
-      const baseAlpha = isNear ? 0.6 : 0.32;
-
-      // Draw wireframe edges
-      ctx.lineWidth = isNear ? 1.4 : 1.0;
-      for (let i = 0; i < this.edges.length; i++) {
-        const [a, b] = this.edges[i];
-        const p1 = projected[a];
-        const p2 = projected[b];
-
-        // Depth cueing: front edges are crisper, back edges softer
-        const avgZ = (p1.z + p2.z) / (this.radius * 2);
-        const edgeAlpha = Math.max(0.1, Math.min(0.7, baseAlpha + avgZ * 0.22));
-
-        ctx.strokeStyle = `${theme.edgeColor}${edgeAlpha})`;
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.stroke();
-      }
-
-      // Draw glowing vertex nodes
-      for (let i = 0; i < projected.length; i++) {
-        const p = projected[i];
-        const nodeAlpha = Math.max(0.18, Math.min(0.9, 0.5 + (p.z / this.radius) * 0.3));
-        const nodeRadius = Math.max(0.8, (isNear ? 2.2 : 1.7) * p.scale);
-
-        ctx.fillStyle = `${theme.vertexColor}${nodeAlpha})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, nodeRadius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-  }
-
-  /* -------------------------------------------------------------------------
-   * 3. SUBTLE AMBIENT STARDUST PARTICLES (Sparse & Clean)
-   * ------------------------------------------------------------------------- */
-  class Stardust {
-    constructor() {
-      this.reset();
-    }
-
-    reset() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.25;
-      this.vy = (Math.random() - 0.5) * 0.25;
-      this.radius = 0.8 + Math.random() * 1.2;
-      this.alpha = 0.15 + Math.random() * 0.3;
-      this.pulseSpeed = 0.002 + Math.random() * 0.002;
-    }
-
-    update(timestamp) {
-      this.x += this.vx;
-      this.y += this.vy;
-
-      if (this.x < 0) this.x = width;
-      if (this.x > width) this.x = 0;
-      if (this.y < 0) this.y = height;
-      if (this.y > height) this.y = 0;
-
-      this.currentAlpha = this.alpha + Math.sin(timestamp * this.pulseSpeed) * 0.12;
-    }
-
-    draw(ctx) {
-      ctx.fillStyle = `${theme.starColor}${Math.max(0.05, this.currentAlpha)})`;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  /* -------------------------------------------------------------------------
-   * 4. ANCHOR LAYOUT & SPAWN (Dedicated Non-Overlapping Quadrants)
-   * ------------------------------------------------------------------------- */
-  let polyhedra = [];
   let stars = [];
+  let lightDust = [];
+  let meteors = [];
+  let planets = [];
+  let nextMeteorTime = 1400;
 
-  function initShapes() {
-    polyhedra = [];
+  function initScene() {
     stars = [];
+    lightDust = [];
+    meteors = [];
+    planets = [];
 
     const isMobile = width < 768;
-    const isTablet = width >= 768 && width < 1024;
 
-    // Strategically placed anchors in hero empty negative spaces:
-    // Guarantees shapes never overlap each other, title text, or the developer card
-    const anchors = isMobile
-      ? [
-          { x: 0.10, y: 0.18, r: 48, model: 1 }, // Top left
-          { x: 0.90, y: 0.22, r: 44, model: 3 }, // Top right
-          { x: 0.50, y: 0.90, r: 52, model: 0 }  // Bottom center
-        ]
-      : isTablet
-      ? [
-          { x: 0.08, y: 0.22, r: 58, model: 1 }, // Far upper left
-          { x: 0.12, y: 0.82, r: 66, model: 0 }, // Lower left
-          { x: 0.50, y: 0.14, r: 46, model: 2 }, // Top center
-          { x: 0.90, y: 0.25, r: 58, model: 3 }, // Upper right
-          { x: 0.86, y: 0.84, r: 62, model: 4 }  // Lower right
-        ]
-      : [
-          { x: 0.06, y: 0.24, r: 66, model: 1 }, // Far upper left
-          { x: 0.10, y: 0.84, r: 76, model: 0 }, // Lower left
-          { x: 0.46, y: 0.14, r: 48, model: 2 }, // Top center (above headline)
-          { x: 0.48, y: 0.88, r: 56, model: 3 }, // Bottom center (below buttons)
-          { x: 0.92, y: 0.18, r: 64, model: 4 }, // Upper right (behind card top)
-          { x: 0.88, y: 0.82, r: 70, model: 5 }  // Lower right (behind card bottom)
-        ];
+    // 1. Dark Mode: Milky Way & twinkling starfield
+    const starCount = isMobile ? 95 : 185;
+    const starTints = [
+      [255, 255, 255],   // crisp white
+      [224, 242, 254],   // ice white-blue
+      [167, 243, 208],   // faint aurora glint
+      [186, 230, 253],   // sky blue
+      [254, 243, 199]    // soft warm starlight
+    ];
 
-    for (let i = 0; i < anchors.length; i++) {
-      const a = anchors[i];
-      polyhedra.push(new HarmonicPolyhedron(a.x, a.y, a.r, a.model));
+    for (let i = 0; i < starCount; i++) {
+      const layer = Math.random();
+      const isSparkle = i % 16 === 0;
+      let sx = Math.random() * width;
+      let sy = Math.random() * height;
+
+      // Concentrate ~33% softly along a diagonal Milky Way band
+      if (i % 3 === 0) {
+        const tBand = Math.random();
+        sx = tBand * width;
+        sy = Math.max(
+          4,
+          Math.min(height - 4, (0.74 - tBand * 0.52) * height + (Math.random() - 0.5) * height * 0.36)
+        );
+      }
+
+      stars.push({
+        x: sx,
+        y: sy,
+        r: isSparkle ? 1.85 + Math.random() * 0.9 : 0.42 + layer * 1.4,
+        depth: 0.2 + layer * 0.85,
+        baseAlpha: 0.25 + Math.random() * 0.68,
+        twinkleSpeed: 0.001 + Math.random() * 0.0028,
+        phase: Math.random() * Math.PI * 2,
+        color: starTints[Math.floor(Math.random() * starTints.length)],
+        isSparkle
+      });
     }
 
-    // 18-24 delicate ambient stardust particles
-    const starCount = isMobile ? 12 : 20;
-    for (let i = 0; i < starCount; i++) {
-      stars.push(new Stardust());
+    // 2. Light Mode: Original subtle ambient dust only
+    const dustCount = isMobile ? 12 : 20;
+    for (let i = 0; i < dustCount; i++) {
+      lightDust.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: 0.8 + Math.random() * 1.2,
+        alpha: 0.15 + Math.random() * 0.3,
+        pulseSpeed: 0.002 + Math.random() * 0.002
+      });
+    }
+
+    // 3. Dark Mode: Moving color-shifting planets (no 3D wireframes)
+    const planetDefs = isMobile
+      ? [
+          { x: 0.12, y: 0.20, r: 16, type: 'ringed', hue: 195, hueSpeed: 0.28, speed: 0.32 },
+          { x: 0.88, y: 0.24, r: 14, type: 'banded', hue: 265, hueSpeed: 0.34, speed: 0.28 },
+          { x: 0.16, y: 0.86, r: 12, type: 'ice',    hue: 160, hueSpeed: 0.30, speed: 0.35 }
+        ]
+      : [
+          { x: 0.08, y: 0.23, r: 24, type: 'ringed', hue: 195, hueSpeed: 0.28, speed: 0.38 },
+          { x: 0.91, y: 0.20, r: 20, type: 'banded', hue: 265, hueSpeed: 0.34, speed: 0.34 },
+          { x: 0.12, y: 0.83, r: 17, type: 'ice',    hue: 160, hueSpeed: 0.30, speed: 0.42 },
+          { x: 0.88, y: 0.83, r: 22, type: 'ringed', hue: 220, hueSpeed: 0.24, speed: 0.30 },
+          { x: 0.47, y: 0.13, r: 13, type: 'ice',    hue: 300, hueSpeed: 0.40, speed: 0.46 }
+        ];
+
+    for (let i = 0; i < planetDefs.length; i++) {
+      const d = planetDefs[i];
+      const ang = Math.random() * Math.PI * 2;
+      planets.push({
+        x: d.x * width,
+        y: d.y * height,
+        r: d.r,
+        type: d.type,
+        hue: d.hue,
+        hueSpeed: d.hueSpeed,
+        wanderAngle: ang,
+        wanderRate: (i % 2 === 0 ? 1 : -1) * (0.004 + Math.random() * 0.005),
+        moveSpeed: d.speed,
+        vx: Math.cos(ang) * d.speed,
+        vy: Math.sin(ang) * d.speed,
+        ringTilt: i % 2 === 0 ? -0.36 : 0.32,
+        depth: 0.35 + (i % 3) * 0.2
+      });
+    }
+  }
+
+  function spawnMeteor() {
+    const startX = width * (0.18 + Math.random() * 0.72);
+    const startY = height * (0.04 + Math.random() * 0.25);
+    const angle = Math.PI * (0.73 + Math.random() * 0.12);
+    const speed = 9.5 + Math.random() * 5;
+    meteors.push({
+      x: startX,
+      y: startY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      len: 85 + Math.random() * 60,
+      alpha: 1,
+      decay: 0.016 + Math.random() * 0.009
+    });
+  }
+
+  /* -------------------------------------------------------------------------
+   * RENDERERS
+   * ------------------------------------------------------------------------- */
+  function drawAurora(timestamp) {
+    const curtains = [
+      { yBase: 0.22, amp: 26, freq: 0.0038, speed: 0.00055, c1: 'rgba(16, 185, 129, 0.14)', c2: 'rgba(6, 182, 212, 0.09)', h: 170 },
+      { yBase: 0.30, amp: 32, freq: 0.0031, speed: -0.00042, c1: 'rgba(56, 189, 248, 0.13)', c2: 'rgba(99, 102, 241, 0.09)', h: 190 },
+      { yBase: 0.14, amp: 20, freq: 0.0045, speed: 0.00068, c1: 'rgba(139, 92, 246, 0.08)', c2: 'rgba(16, 185, 129, 0.07)', h: 140 }
+    ];
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+
+    for (let c = 0; c < curtains.length; c++) {
+      const cur = curtains[c];
+      const steps = 14;
+      const stepW = width / steps;
+
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const x = i * stepW;
+        const wave =
+          Math.sin(x * cur.freq + timestamp * cur.speed + c * 2.1) * cur.amp +
+          Math.cos(x * cur.freq * 0.6 - timestamp * cur.speed * 0.8) * (cur.amp * 0.45);
+        const y = height * cur.yBase + wave;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width, 0);
+      ctx.lineTo(0, 0);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(0, height * cur.yBase - cur.h * 0.7, 0, height * cur.yBase + cur.h * 0.6);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      grad.addColorStop(0.55, cur.c2);
+      grad.addColorStop(0.88, cur.c1);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    const drift = Math.sin(timestamp * 0.00035) * 45;
+    const nebula = ctx.createRadialGradient(
+      width * 0.74 + drift, height * 0.55, 20,
+      width * 0.74 + drift, height * 0.55, width * 0.46
+    );
+    nebula.addColorStop(0, 'rgba(59, 130, 246, 0.11)');
+    nebula.addColorStop(0.55, 'rgba(6, 182, 212, 0.06)');
+    nebula.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = nebula;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.restore();
+  }
+
+  function updateAndDrawPlanets(dtFactor) {
+    // 1. Update smooth roaming motion & color shifting
+    for (let i = 0; i < planets.length; i++) {
+      const p = planets[i];
+      p.hue = (p.hue + p.hueSpeed * dtFactor) % 360;
+
+      if (!prefersReducedMotion) {
+        p.wanderAngle += p.wanderRate * dtFactor;
+        const tvx = Math.cos(p.wanderAngle) * p.moveSpeed;
+        const tvy = Math.sin(p.wanderAngle) * p.moveSpeed;
+        p.vx += (tvx - p.vx) * 0.03 * dtFactor;
+        p.vy += (tvy - p.vy) * 0.03 * dtFactor;
+        p.x += p.vx * dtFactor;
+        p.y += p.vy * dtFactor;
+
+        const m = p.r * 1.9;
+        const maxX = Math.max(m + 1, width - m);
+        const maxY = Math.max(m + 1, height - m);
+
+        if (p.x < m) {
+          p.x = m;
+          p.vx = Math.abs(p.vx);
+          p.wanderAngle = Math.atan2(p.vy, p.vx);
+        } else if (p.x > maxX) {
+          p.x = maxX;
+          p.vx = -Math.abs(p.vx);
+          p.wanderAngle = Math.atan2(p.vy, p.vx);
+        }
+
+        if (p.y < m) {
+          p.y = m;
+          p.vy = Math.abs(p.vy);
+          p.wanderAngle = Math.atan2(p.vy, p.vx);
+        } else if (p.y > maxY) {
+          p.y = maxY;
+          p.vy = -Math.abs(p.vy);
+          p.wanderAngle = Math.atan2(p.vy, p.vx);
+        }
+      }
+    }
+
+    // 2. Non-colliding separation so planets glide cleanly past each other
+    for (let i = 0; i < planets.length; i++) {
+      for (let j = i + 1; j < planets.length; j++) {
+        const a = planets[i];
+        const b = planets[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy);
+        const minDist = (a.r + b.r) * 2.4;
+
+        if (dist > 0 && dist < minDist) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          const push = (minDist - dist) * 0.25;
+          a.x -= nx * push;
+          a.y -= ny * push;
+          b.x += nx * push;
+          b.y += ny * push;
+          a.wanderAngle = Math.atan2(-ny, -nx);
+          b.wanderAngle = Math.atan2(ny, nx);
+        }
+      }
+    }
+
+    // 3. Draw luminous 3D-shaded planets
+    for (let i = 0; i < planets.length; i++) {
+      const p = planets[i];
+      const px = p.x + (mouse.x - 0.5) * -28 * p.depth;
+      const py = p.y + (mouse.y - 0.5) * -28 * p.depth;
+      const h1 = p.hue.toFixed(1);
+      const h2 = ((p.hue + 42) % 360).toFixed(1);
+      const h3 = ((p.hue + 85) % 360).toFixed(1);
+
+      // Outer atmospheric glow halo
+      const aura = ctx.createRadialGradient(px, py, p.r * 0.4, px, py, p.r * 2.3);
+      aura.addColorStop(0, `hsla(${h1}, 90%, 66%, 0.28)`);
+      aura.addColorStop(0.5, `hsla(${h2}, 85%, 56%, 0.10)`);
+      aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r * 2.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Back ring half (behind planet)
+      if (p.type === 'ringed') {
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(p.ringTilt);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * 2.05, p.r * 0.52, 0, Math.PI, Math.PI * 2);
+        ctx.strokeStyle = `hsla(${h2}, 88%, 74%, 0.52)`;
+        ctx.lineWidth = Math.max(2.2, p.r * 0.16);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * 1.65, p.r * 0.4, 0, Math.PI, Math.PI * 2);
+        ctx.strokeStyle = `hsla(${h1}, 92%, 82%, 0.35)`;
+        ctx.lineWidth = Math.max(1.2, p.r * 0.08);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Clipped sphere body with crescent specular lighting
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
+      ctx.clip();
+
+      const sphereGrad = ctx.createRadialGradient(
+        px - p.r * 0.36, py - p.r * 0.36, p.r * 0.08,
+        px + p.r * 0.18, py + p.r * 0.18, p.r * 1.15
+      );
+      sphereGrad.addColorStop(0, `hsla(${h1}, 95%, 80%, 0.95)`);
+      sphereGrad.addColorStop(0.45, `hsla(${h2}, 82%, 52%, 0.92)`);
+      sphereGrad.addColorStop(0.82, `hsla(${h3}, 75%, 24%, 0.95)`);
+      sphereGrad.addColorStop(1, `hsla(${h3}, 80%, 10%, 0.98)`);
+      ctx.fillStyle = sphereGrad;
+      ctx.fillRect(px - p.r, py - p.r, p.r * 2, p.r * 2);
+
+      // Subtle cloud bands on banded planets
+      if (p.type === 'banded') {
+        ctx.rotate(0.2);
+        ctx.fillStyle = `hsla(${h1}, 90%, 84%, 0.16)`;
+        ctx.fillRect(px - p.r * 1.4, py - p.r * 0.38, p.r * 2.8, p.r * 0.22);
+        ctx.fillStyle = `hsla(${h3}, 85%, 70%, 0.14)`;
+        ctx.fillRect(px - p.r * 1.4, py + p.r * 0.12, p.r * 2.8, p.r * 0.18);
+      }
+
+      // Luminous rim arc
+      ctx.strokeStyle = `hsla(${h1}, 95%, 84%, 0.45)`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r - 0.6, Math.PI * 0.85, Math.PI * 1.75);
+      ctx.stroke();
+
+      ctx.restore();
+
+      // Front ring half (in front of planet)
+      if (p.type === 'ringed') {
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(p.ringTilt);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * 2.05, p.r * 0.52, 0, 0, Math.PI);
+        ctx.strokeStyle = `hsla(${h2}, 90%, 78%, 0.72)`;
+        ctx.lineWidth = Math.max(2.2, p.r * 0.16);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * 1.65, p.r * 0.4, 0, 0, Math.PI);
+        ctx.strokeStyle = `hsla(${h1}, 95%, 86%, 0.48)`;
+        ctx.lineWidth = Math.max(1.2, p.r * 0.08);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
   }
 
   /* -------------------------------------------------------------------------
-   * 5. RESIZE & SECTION BOUNDS
+   * RESIZE & VISIBILITY LISTENERS
    * ------------------------------------------------------------------------- */
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -463,8 +398,8 @@
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
 
-    ctx.scale(dpr, dpr);
-    initShapes();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initScene();
   }
 
   let resizeTimer;
@@ -473,21 +408,19 @@
     resizeTimer = setTimeout(resize, 150);
   }, { passive: true });
 
-  /* -------------------------------------------------------------------------
-   * 6. MOUSE & VISIBILITY LISTENERS
-   * ------------------------------------------------------------------------- */
   heroSection.addEventListener('mousemove', (e) => {
     const rect = heroSection.getBoundingClientRect();
-    mouse.targetX = e.clientX - rect.left;
-    mouse.targetY = e.clientY - rect.top;
-    mouse.active = true;
+    if (width > 0 && height > 0) {
+      mouse.tx = (e.clientX - rect.left) / width;
+      mouse.ty = (e.clientY - rect.top) / height;
+    }
   }, { passive: true });
 
   heroSection.addEventListener('mouseleave', () => {
-    mouse.active = false;
+    mouse.tx = 0.5;
+    mouse.ty = 0.5;
   }, { passive: true });
 
-  // Pause when scrolled out of view (using IntersectionObserver)
   const heroObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       isSectionVisible = entry.isIntersecting;
@@ -498,7 +431,6 @@
   }, { threshold: 0.05 });
   heroObserver.observe(heroSection);
 
-  // Pause when browser tab is inactive
   document.addEventListener('visibilitychange', () => {
     isTabActive = !document.hidden;
     if (isSectionVisible && isTabActive && !animationFrameId) {
@@ -507,38 +439,119 @@
   });
 
   /* -------------------------------------------------------------------------
-   * 7. SMOOTH ANIMATION LOOP
+   * SMOOTH ANIMATION LOOP
    * ------------------------------------------------------------------------- */
   function animate(timestamp) {
     if (!isSectionVisible || !isTabActive) {
       animationFrameId = null;
+      lastTimestamp = null;
       return;
     }
 
+    const rawDelta = lastTimestamp === null ? 16.67 : timestamp - lastTimestamp;
+    lastTimestamp = timestamp;
+    const dtFactor = Math.min(rawDelta, 50) / 16.67;
+
     ctx.clearRect(0, 0, width, height);
+    mouse.x += (mouse.tx - mouse.x) * 0.08;
+    mouse.y += (mouse.ty - mouse.y) * 0.08;
 
-    // Smooth mouse position easing
-    if (mouse.active) {
-      mouse.x += (mouse.targetX - mouse.x) * 0.12;
-      mouse.y += (mouse.targetY - mouse.y) * 0.12;
-    }
+    if (!isLight) {
+      // Dark Mode: Flowing Aurora + Milky Way Stars + Shooting Stars + Moving Planets
+      drawAurora(timestamp);
 
-    // 1. Draw delicate ambient stardust
-    for (let i = 0; i < stars.length; i++) {
-      stars[i].update(timestamp);
-      stars[i].draw(ctx);
-    }
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const px = s.x + (mouse.x - 0.5) * -22 * s.depth;
+        const py = s.y + (mouse.y - 0.5) * -22 * s.depth;
+        const tw = prefersReducedMotion
+          ? 0.85
+          : 0.52 + 0.48 * Math.sin(timestamp * s.twinkleSpeed + s.phase);
+        const alpha = Math.max(0.08, s.baseAlpha * tw);
+        const [r, g, b] = s.color;
 
-    // 2. Draw distinct 3D polyhedra (each in its own non-overlapping quadrant)
-    for (let i = 0; i < polyhedra.length; i++) {
-      polyhedra[i].update(timestamp);
-      polyhedra[i].draw(ctx, mouse);
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        if (s.isSparkle) {
+          const sz = s.r * (0.85 + 0.35 * tw);
+          ctx.beginPath();
+          ctx.moveTo(px, py - sz * 2.1);
+          ctx.lineTo(px + sz * 0.55, py - sz * 0.55);
+          ctx.lineTo(px + sz * 2.1, py);
+          ctx.lineTo(px + sz * 0.55, py + sz * 0.55);
+          ctx.lineTo(px, py + sz * 2.1);
+          ctx.lineTo(px - sz * 0.55, py + sz * 0.55);
+          ctx.lineTo(px - sz * 2.1, py);
+          ctx.lineTo(px - sz * 0.55, py - sz * 0.55);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(px, py, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (!prefersReducedMotion) {
+        if (timestamp > nextMeteorTime) {
+          spawnMeteor();
+          nextMeteorTime = timestamp + 2400 + Math.random() * 2600;
+        }
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.x += m.vx * dtFactor;
+          m.y += m.vy * dtFactor;
+          m.alpha -= m.decay * dtFactor;
+          if (m.alpha <= 0) {
+            meteors.splice(i, 1);
+            continue;
+          }
+          const mag = Math.hypot(m.vx, m.vy);
+          const tx = m.x - (m.vx / mag) * m.len;
+          const ty = m.y - (m.vy / mag) * m.len;
+          const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
+          grad.addColorStop(0.25, `rgba(103, 232, 249, ${m.alpha * 0.78})`);
+          grad.addColorStop(0.65, `rgba(52, 211, 153, ${m.alpha * 0.3})`);
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2.1;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${m.alpha})`;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      updateAndDrawPlanets(dtFactor);
+    } else {
+      // Light Mode: Keep original clean subtle ambient blue dust (no 3D shapes, no planets)
+      for (let i = 0; i < lightDust.length; i++) {
+        const d = lightDust[i];
+        if (!prefersReducedMotion) {
+          d.x += d.vx * dtFactor;
+          d.y += d.vy * dtFactor;
+          if (d.x < 0) d.x = width;
+          if (d.x > width) d.x = 0;
+          if (d.y < 0) d.y = height;
+          if (d.y > height) d.y = 0;
+        }
+        const a = Math.max(0.05, d.alpha + Math.sin(timestamp * d.pulseSpeed) * 0.12);
+        ctx.fillStyle = `rgba(59, 130, 246, ${a})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     animationFrameId = requestAnimationFrame(animate);
   }
 
-  // Initial setup & start
   resize();
   animationFrameId = requestAnimationFrame(animate);
 })();
