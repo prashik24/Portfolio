@@ -794,7 +794,12 @@ p {
   display: flex;
   align-items: center;
   position: relative;
-  overflow: hidden; /* Strictly confines animated 3D canvas to Overview */
+  overflow: hidden; /* Confines animated Dark Mode night sky & Light Mode canvas to Overview */
+}
+
+[data-theme="dark"] .hero-section,
+:root:not([data-theme="light"]) .hero-section {
+  background: linear-gradient(180deg, #02050d 0%, #060b19 56%, #080c14 100%);
 }
 
 .hero-section .container {
@@ -1137,6 +1142,13 @@ p {
   box-shadow: var(--shadow-lg);
   position: relative;
   transition: var(--transition);
+}
+
+[data-theme="dark"] .hero-card,
+:root:not([data-theme="light"]) .hero-card {
+  background: rgba(13, 21, 41, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .hero-card:hover {
